@@ -1,0 +1,5 @@
+Cloud computing allows users to access computing resources over the internet.
+Python is a popular programming language for data analysis and automation.
+Data analysis helps organisations make better decisions using information.
+Cloud platforms provide storage, computing power, and scalable applications.
+Python can process large amounts of text and extract useful information.

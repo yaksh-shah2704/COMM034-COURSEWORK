@@ -200,3 +200,40 @@ def test_cli_missing_file():
 
     assert result.returncode != 0
     assert "Error:" in result.stderr
+    
+def test_extract_words_with_hyphens_and_apostrophes():
+    text = "Python's cloud-based tools are user-friendly."
+    assert extract_words(text) == [
+        "python's",
+        "cloud",
+        "based",
+        "tools",
+        "are",
+        "user",
+        "friendly"
+    ]
+
+
+def test_split_sentences_with_quotes_and_brackets():
+    text = '"Python works!" \'Cloud scales.\' (Data matters?)'
+    sentences = split_sentences(text)
+
+    assert len(sentences) == 3
+
+
+def test_extract_words_with_unicode():
+    text = "Café Python naïve"
+    assert extract_words(text) == [
+        "café",
+        "python",
+        "naïve"
+    ]
+
+
+def test_whitespace_only_file(tmp_path):
+    file = tmp_path / "whitespace.txt"
+    file.write_text("   \n  \t  ", encoding="utf-8")
+
+    assert get_top_words(file)["total_words"] == 0
+    assert get_sentence_starts(file)["total_sentences"] == 0
+    assert get_sentence_statistics(file)["total_sentences"] == 0

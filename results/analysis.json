@@ -1,0 +1,170 @@
+{
+    "filename": "sample1.txt",
+    "word_frequency": {
+        "total_words": 51,
+        "filtered_words": 40,
+        "unique_words": 33,
+        "top_words": [
+            [
+                "computing",
+                3
+            ],
+            [
+                "analysis",
+                2
+            ],
+            [
+                "cloud",
+                2
+            ],
+            [
+                "data",
+                2
+            ],
+            [
+                "information",
+                2
+            ],
+            [
+                "python",
+                2
+            ],
+            [
+                "access",
+                1
+            ],
+            [
+                "allows",
+                1
+            ],
+            [
+                "amounts",
+                1
+            ],
+            [
+                "applications",
+                1
+            ],
+            [
+                "automation",
+                1
+            ],
+            [
+                "better",
+                1
+            ],
+            [
+                "decisions",
+                1
+            ],
+            [
+                "extract",
+                1
+            ],
+            [
+                "helps",
+                1
+            ],
+            [
+                "internet",
+                1
+            ],
+            [
+                "language",
+                1
+            ],
+            [
+                "large",
+                1
+            ],
+            [
+                "make",
+                1
+            ],
+            [
+                "organisations",
+                1
+            ],
+            [
+                "platforms",
+                1
+            ],
+            [
+                "popular",
+                1
+            ],
+            [
+                "power",
+                1
+            ],
+            [
+                "process",
+                1
+            ],
+            [
+                "programming",
+                1
+            ],
+            [
+                "provide",
+                1
+            ],
+            [
+                "resources",
+                1
+            ],
+            [
+                "scalable",
+                1
+            ],
+            [
+                "storage",
+                1
+            ],
+            [
+                "text",
+                1
+            ],
+            [
+                "useful",
+                1
+            ],
+            [
+                "users",
+                1
+            ],
+            [
+                "using",
+                1
+            ]
+        ]
+    },
+    "sentence_starts": {
+        "total_sentences": 5,
+        "top_starts": [
+            {
+                "word": "cloud",
+                "count": 2,
+                "percentage": 40.0
+            },
+            {
+                "word": "python",
+                "count": 2,
+                "percentage": 40.0
+            },
+            {
+                "word": "data",
+                "count": 1,
+                "percentage": 20.0
+            }
+        ]
+    },
+    "sentence_statistics": {
+        "total_sentences": 5,
+        "mean": 10.2,
+        "median": 11,
+        "standard_deviation": 0.98,
+        "minimum": 9,
+        "maximum": 11
+    }
+}

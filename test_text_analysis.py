@@ -1,4 +1,10 @@
 import pytest
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from text_analysis import export_results_to_json
 
 from text_analysis import (
     extract_words,
@@ -131,3 +137,66 @@ def test_punctuation_only_file(tmp_path):
     assert get_top_words(file)["top_words"] == []
     assert get_sentence_starts(file)["total_sentences"] == 0
     assert get_sentence_statistics(file)["total_sentences"] == 0
+    
+def test_json_export(tmp_path):
+    results = {
+        "filename": "sample.txt",
+        "total_words": 10,
+        "top_words": [["python", 5]]
+    }
+
+    output_file = tmp_path / "results" / "report.json"
+
+    export_results_to_json(results, output_file)
+
+    assert output_file.exists()
+
+    with output_file.open(encoding="utf-8") as file:
+        exported_data = json.load(file)
+
+    assert exported_data == results
+
+
+def test_cli_success(tmp_path):
+    input_file = tmp_path / "sample.txt"
+    output_file = tmp_path / "report.json"
+
+    input_file.write_text(
+        "Python is useful. Python is powerful!",
+        encoding="utf-8"
+    )
+
+    cli_file = Path(__file__).with_name("cli.py")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(cli_file),
+            str(input_file),
+            "--output",
+            str(output_file)
+        ],
+        capture_output=True,
+        text=True
+    )
+
+    assert result.returncode == 0
+    assert "Analysis completed successfully!" in result.stdout
+    assert output_file.exists()
+
+
+def test_cli_missing_file():
+    cli_file = Path(__file__).with_name("cli.py")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(cli_file),
+            "missing_file.txt"
+        ],
+        capture_output=True,
+        text=True
+    )
+
+    assert result.returncode != 0
+    assert "Error:" in result.stderr

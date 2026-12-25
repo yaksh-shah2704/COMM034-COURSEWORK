@@ -1,4 +1,3 @@
-
 """
 Text analysis module for Quillnexa.
 
@@ -8,6 +7,7 @@ and extracting useful statistical information.
 
 import re
 import statistics
+import json
 
 from collections import Counter
 from pathlib import Path
@@ -232,3 +232,22 @@ def analyze_file(filename):
         "sentence_starts": get_sentence_starts(filename),
         "sentence_statistics": get_sentence_statistics(filename)
     }
+    
+def export_results_to_json(results, output_path):
+    """
+    Export analysis results into a formatted JSON file.
+    """
+
+    output_file = Path(output_path)
+
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_file.open("w", encoding="utf-8") as file:
+        json.dump(
+            results,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
+
+    return output_file

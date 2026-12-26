@@ -1,1 +1,6 @@
 pytest
+Flask
+gunicorn
+pypdf
+python-docx
+tika

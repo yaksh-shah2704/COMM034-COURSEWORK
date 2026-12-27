@@ -219,3 +219,76 @@ def test_empty_document(client):
     )
 
     assert response.status_code == 400
+    
+def test_submit_file(client, monkeypatch):
+    """A valid submission should upload to storage and return a job ID."""
+
+    uploaded = {}
+
+    def mock_upload_bytes(
+        file_bytes,
+        destination_blob_name,
+        content_type,
+        metadata=None
+    ):
+        uploaded["file_bytes"] = file_bytes
+        uploaded["blob_name"] = destination_blob_name
+        uploaded["content_type"] = content_type
+        uploaded["metadata"] = metadata
+
+        return f"gs://test-bucket/{destination_blob_name}"
+
+    monkeypatch.setattr("api.upload_bytes", mock_upload_bytes)
+
+    response = client.post(
+        "/submit",
+        data={
+            "file": (
+                io.BytesIO(b"Python is useful. Cloud computing is powerful."),
+                "sample.txt"
+            ),
+            "analyses": json.dumps(["word_frequency"])
+        },
+        content_type="multipart/form-data"
+    )
+
+    assert response.status_code == 202
+    assert response.json["status"] == "pending"
+    assert response.json["selected_analyses"] == ["word_frequency"]
+    assert response.json["job_id"]
+    assert uploaded["file_bytes"] == (
+        b"Python is useful. Cloud computing is powerful."
+    )
+    assert uploaded["metadata"]["job_id"] == response.json["job_id"]
+    assert json.loads(uploaded["metadata"]["analyses"]) == [
+        "word_frequency"
+    ]
+    
+def test_results_pending(client, monkeypatch):
+    monkeypatch.setattr("api.file_exists", lambda name: False)
+
+    response = client.get("/results/abc123")
+
+    assert response.status_code == 202
+    assert response.json["status"] == "pending"
+    assert response.json["job_id"] == "abc123"
+
+def test_results_available(client, monkeypatch):
+    expected = {
+        "status": "success",
+        "job_id": "abc123",
+        "results": {"word_frequency": []}
+    }
+
+    monkeypatch.setattr("api.file_exists", lambda name: True)
+    monkeypatch.setattr("api.download_json", lambda name: expected)
+
+    response = client.get("/results/abc123")
+
+    assert response.status_code == 200
+    assert response.json == expected
+    
+def test_invalid_job_id(client):
+    response = client.get("/results/invalid-job!")
+
+    assert response.status_code == 400

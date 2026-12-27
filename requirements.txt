@@ -4,3 +4,4 @@ gunicorn
 pypdf
 python-docx
 tika
+google-cloud-storage
